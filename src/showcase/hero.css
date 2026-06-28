@@ -1,0 +1,122 @@
+.hero {
+  position: relative;
+  padding: 72px 0 40px;
+}
+
+.hero__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.hero__title {
+  margin: 20px 0 0;
+  font-size: clamp(34px, 6vw, 62px);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+.hero__title-accent {
+  background: linear-gradient(92deg, #ff4d8d, #ff9d57 35%, #6ea8ff 72%, #b07bff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero__lede {
+  max-width: 540px;
+  margin: 18px 0 0;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--text-dim);
+}
+
+/* ── Reproduction card ── */
+.preview {
+  position: relative;
+  width: min(620px, 100%);
+  margin: 44px 0 0;
+  display: flex;
+  flex-direction: column;
+  background: #edeae3;
+  border-radius: 26px;
+  overflow: hidden;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.5) inset,
+    0 40px 80px -30px rgba(0, 0, 0, 0.7),
+    0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.preview__top {
+  height: 42px;
+}
+
+.preview__bar {
+  position: relative;
+  height: 13px;
+  background: #0b0b0d;
+  z-index: 3;
+}
+
+/* Mount point so the island hangs, centred, from the black bar. */
+.preview__mount {
+  position: absolute;
+  top: calc(100% - 1px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.preview__body {
+  position: relative;
+  min-height: 300px;
+  overflow: hidden;
+}
+
+.hero__island {
+  --island-bg: #0b0b0d;
+  animation: island-in 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes island-in {
+  from {
+    opacity: 0;
+    transform: translateY(-7px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ── State dots ── */
+.hero__dots {
+  display: flex;
+  gap: 9px;
+  margin: 26px 0 0;
+}
+
+.hero__dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--border-strong);
+  cursor: pointer;
+  transition: all 200ms ease;
+}
+
+.hero__dot.is-active {
+  width: 22px;
+  border-radius: 4px;
+  background: var(--accent);
+  box-shadow: 0 0 12px rgba(255, 77, 141, 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__island {
+    animation: none;
+  }
+}

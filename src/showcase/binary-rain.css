@@ -1,0 +1,48 @@
+.rain {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: space-around;
+  overflow: hidden;
+  pointer-events: none;
+  font-family: var(--font-mono);
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.rain__col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation-name: rain-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.rain__digit {
+  opacity: 0.9;
+}
+
+.rain--dark .rain__digit {
+  color: rgba(40, 38, 33, 0.16);
+}
+
+.rain--light .rain__digit {
+  color: rgba(255, 255, 255, 0.05);
+}
+
+@keyframes rain-fall {
+  from {
+    transform: translateY(-50%);
+  }
+  to {
+    transform: translateY(0%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rain__col {
+    animation: none;
+  }
+}

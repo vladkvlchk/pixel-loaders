@@ -1,0 +1,89 @@
+/* ── StatusIsland ─────────────────────────────────────────────────────────
+ * The dark "dynamic island" status pill from the reference video.
+ */
+
+.island {
+  --island-bg: #0b0b0d;
+  --island-radius: 22px;
+
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 13px 26px 15px;
+  background: var(--island-bg);
+  border-radius: var(--island-radius);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.04) inset,
+    0 18px 40px -12px rgba(0, 0, 0, 0.55);
+  user-select: none;
+}
+
+.island__label {
+  font-size: 15px;
+  font-weight: 450;
+  letter-spacing: 0.01em;
+  color: #8a8a8f;
+  white-space: nowrap;
+}
+
+.island__status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.island__text {
+  font-size: 21px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+/* Attached mode: flat top + concave fillets so the pill appears to hang from a
+ * bar of the same colour directly above it. */
+.island--attached {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+.island--attached::before,
+.island--attached::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: var(--island-radius);
+  height: var(--island-radius);
+  background: var(--island-bg);
+  pointer-events: none;
+}
+
+.island--attached::before {
+  left: calc(-1 * var(--island-radius));
+  -webkit-mask: radial-gradient(
+    circle at 0 100%,
+    transparent var(--island-radius),
+    #000 calc(var(--island-radius) + 0.5px)
+  );
+  mask: radial-gradient(
+    circle at 0 100%,
+    transparent var(--island-radius),
+    #000 calc(var(--island-radius) + 0.5px)
+  );
+}
+
+.island--attached::after {
+  right: calc(-1 * var(--island-radius));
+  -webkit-mask: radial-gradient(
+    circle at 100% 100%,
+    transparent var(--island-radius),
+    #000 calc(var(--island-radius) + 0.5px)
+  );
+  mask: radial-gradient(
+    circle at 100% 100%,
+    transparent var(--island-radius),
+    #000 calc(var(--island-radius) + 0.5px)
+  );
+}
